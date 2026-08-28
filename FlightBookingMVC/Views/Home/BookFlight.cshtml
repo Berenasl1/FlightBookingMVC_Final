@@ -1,0 +1,23 @@
+﻿@model FlightBookingMVC.Models.Flight
+
+<h2>Book Flight</h2>
+
+<p><strong>From:</strong> @Model.From</p>
+
+<p><strong>To:</strong> @Model.To</p>
+
+<p><strong>Departure:</strong> @Model.DepartureTime.ToString("dd/MM/yyyy HH:mm")</p>
+
+<p><strong>Arrival:</strong> @Model.ArrivalTime.ToString("dd/MM/yyyy HH:mm")</p>
+
+<p><strong>Available Seats:</strong> @Model.AvailableSeats</p>
+
+<h3>@Model.Price.ToString("N0") ₺</h3>
+
+<form asp-controller="Home" asp-action="ConfirmBooking" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <button type="submit" class="btn btn-warning">
+        Confirm Flight
+    </button>
+</form>

@@ -1,0 +1,55 @@
+﻿@model List<FlightBookingMVC.Models.Flight>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Available Flights ✈️</h2>
+
+    <div class="row">
+
+        @foreach (var flight in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @flight.From → @flight.To
+                        </h5>
+
+                        <hr />
+
+                        <p>
+                            <strong>Departure:</strong>
+                            @flight.DepartureTime.ToString("dd/MM/yyyy HH:mm")
+                        </p>
+
+                        <p>
+                            <strong>Arrival:</strong>
+                            @flight.ArrivalTime.ToString("dd/MM/yyyy HH:mm")
+                        </p>
+
+                        <p>
+                            <strong>Available Seats:</strong>
+                            @flight.AvailableSeats
+                        </p>
+
+                        <h4>
+                            @flight.Price.ToString("N0") ₺
+                        </h4>
+
+                        <button class="btn btn-warning w-100">
+                            Book Flight
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
